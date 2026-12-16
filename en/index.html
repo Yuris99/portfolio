@@ -1,5 +1,9 @@
+---
+layout: none
+lang: en
+---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,6 +36,7 @@
     })();
   </script>
   <script src="../main.js" defer></script>
+  {% include goatcounter.html %}
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,94 +93,7 @@
     <section id="projects" class="section" aria-labelledby="projects-title">
       <h2 id="projects-title" class="section-title">Projects</h2>
 
-      <article class="featured-project" aria-labelledby="xv6-title">
-        <p class="project-meta">Operating Systems course, individual assignments · Fall 2024</p>
-        <h3 id="xv6-title">xv6 scheduler and memory management</h3>
-        <p>I traced the existing call paths first, then added features and checked both the normal and error paths.</p>
-        <ul class="feature-list">
-          <li>Priority scheduler; observed starvation, then added aging</li>
-          <li>Added <code>ps</code> and <code>forknexec</code> system calls and verified their return values</li>
-          <li>Copy-on-Write with page reference counts; traced a boot failure with GDB</li>
-        </ul>
-        <p class="stack">C · xv6 · QEMU · GDB</p>
-      </article>
-
-      <div class="project-list">
-        <details class="project">
-          <summary>
-            <span class="project-title">
-              <span class="project-name">WOL Docker</span>
-              <span class="project-category">Networking · Solo · 2024</span>
-            </span>
-            <span class="project-summary">Web app that builds a Wake-on-LAN magic packet and sends it over UDP</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="project-detail">
-            <p>Individual term project for a Network Programming course (Spring 2024). A web form takes a MAC address, builds a Wake-on-LAN Magic Packet and sends it over UDP. I sent magic packets on the LAN and confirmed them in Wireshark, but a router issue kept me from confirming remote boot at the time. It now runs on my NAS behind a reverse proxy, so the web page is reachable from outside.</p>
-            <p class="stack">Python · Django · UDP · Wireshark · NAS · <a href="https://github.com/Yuris99/WOL_DOCKER" target="_blank" rel="noopener noreferrer">Code<span class="sr-only"> (opens in a new tab)</span></a></p>
-          </div>
-        </details>
-
-        <details class="project">
-          <summary>
-            <span class="project-title">
-              <span class="project-name">Checkhouse</span>
-              <span class="project-category">Backend · Team of 5 · 2024</span>
-            </span>
-            <span class="project-summary">Product, inspection and delivery backend for a second-hand trading service</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="project-detail">
-            <p>Five-person capstone project: a contact-free second-hand trading service. I owned the product, inspection and delivery backend features plus some frontend. When a large merge two days before the deadline broke existing features, I followed error logs and request flows to find mismatched declarations, calls and data formats, then fixed or rewrote the affected parts.</p>
-            <p class="stack">Java · Spring Boot</p>
-          </div>
-        </details>
-
-        <details class="project">
-          <summary>
-            <span class="project-title">
-              <span class="project-name">TSP route optimization</span>
-              <span class="project-category">Algorithms · Team · 2024</span>
-            </span>
-            <span class="project-summary">Heuristics and genetic-algorithm variants compared on a 998-point TSP</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="project-detail">
-            <p>Team project for an Artificial Intelligence course (Spring 2024). On a 998-point Traveling Salesperson Problem, we compared several initial-tour strategies and 12 combinations of genetic-algorithm selection, crossover and mutation. I turned the team's boundary idea into a working method; boundary + GA produced the shortest tour. Ranked 1st in the team evaluation, A+ in the course.</p>
-            <p class="stack">Boundary heuristic · Genetic algorithm</p>
-          </div>
-        </details>
-
-        <details class="project">
-          <summary>
-            <span class="project-title">
-              <span class="project-name">CFC</span>
-              <span class="project-category">Developer tools · Solo</span>
-            </span>
-            <span class="project-summary">VS Code extension that sets up files for each algorithm problem</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="project-detail">
-            <p>Creates the problem folder, source file, input file and code template I used to set up by hand for every algorithm problem. I refined it as I used it.</p>
-            <p class="stack">VS Code Extension</p>
-          </div>
-        </details>
-
-        <details class="project">
-          <summary>
-            <span class="project-title">
-              <span class="project-name">Manbo</span>
-              <span class="project-category">Mobile · Team · 2024</span>
-            </span>
-            <span class="project-summary">React Native frontend for a walking-trail sharing app</span>
-            <span class="project-toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="project-detail">
-            <p>Team project for the Software Project course (Spring 2024): a walking-trail sharing app. The frontend had no owner, so I volunteered; neither of us had used React Native, so I learned it from the docs and examples and shared notes with my teammate. I built the login, home, community, trail and profile screens and the backend API integration, and re-prioritized the remaining features when we fell behind.</p>
-            <p class="stack">React Native · Expo · <a href="https://github.com/Yuris99/Manbo_Front" target="_blank" rel="noopener noreferrer">Code<span class="sr-only"> (opens in a new tab)</span></a></p>
-          </div>
-        </details>
-      </div>
+      {% include projects.html %}
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">

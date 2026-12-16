@@ -1,0 +1,4 @@
+{% assign code = site.goatcounter_code | strip %}
+{% if code != "" %}
+  <script data-goatcounter="https://{{ code | escape }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
