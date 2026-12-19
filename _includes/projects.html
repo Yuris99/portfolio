@@ -1,0 +1,40 @@
+{% assign featured = site.data.projects.featured %}
+{% assign intro = featured[page.lang] %}
+<article class="featured-project" aria-labelledby="xv6-title">
+  <p class="project-meta">{{ intro.category | escape }}</p>
+  <h3 id="xv6-title">{{ intro.name | escape }}</h3>
+  <p>{{ intro.detail | escape }}</p>
+  <ul class="feature-list">
+    {% for highlight in intro.highlights %}
+      <li>{{ highlight }}</li>
+    {% endfor %}
+  </ul>
+  <p class="stack">{{ featured.stack | escape }}</p>
+</article>
+
+<div class="project-list">
+  {% for project in site.data.projects.list %}
+    {% assign copy = project[page.lang] %}
+    <details class="project">
+      <summary>
+        <span class="project-title">
+          <span class="project-name">{{ copy.name | default: project.name | escape }}</span>
+          <span class="project-category">{{ copy.category | escape }}</span>
+        </span>
+        <span class="project-summary">{{ copy.summary | escape }}</span>
+        <span class="project-toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="project-detail">
+        <p>{{ copy.detail | escape }}</p>
+        <p class="stack">
+          {{ copy.stack | default: project.stack | escape }}
+          {% if project.repo %}
+            · <a href="https://github.com/Yuris99/{{ project.repo | escape }}" target="_blank" rel="noopener noreferrer">
+              {% if page.lang == 'en' %}Code<span class="sr-only"> (opens in a new tab)</span>{% else %}코드<span class="sr-only"> (새 탭)</span>{% endif %}
+            </a>
+          {% endif %}
+        </p>
+      </div>
+    </details>
+  {% endfor %}
+</div>
